@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChatWave — Real-Time Chat</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- Socket.io client (served automatically by Socket.io) -->
+    <script src="/socket.io/socket.io.js"></script>
+  </head>
+
+  <body>
+    <!-- ═══════════════════════════════════════════ -->
+    <!--  JOIN SCREEN                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="join-screen" class="screen active">
+      <div class="join-card">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <h1>ChatWave</h1>
+          <p>Real-time messaging, instantly.</p>
+        </div>
+
+        <div class="form-group">
+          <label for="username-input">Your Name</label>
+          <input
+            id="username-input"
+            type="text"
+            placeholder="Enter your username..."
+            maxlength="20"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="room-input">Room</label>
+          <input
+            id="room-input"
+            type="text"
+            placeholder="Enter room name..."
+            maxlength="30"
+            autocomplete="off"
+            value="General"
+          />
+        </div>
+
+        <button id="join-btn" class="btn-primary">Join Chat →</button>
+        <p id="join-error" class="error-msg hidden">Please fill in both fields.</p>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!--  CHAT SCREEN                                -->
+    <!-- ═══════════════════════════════════════════ -->
+    <div id="chat-screen" class="screen">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span class="logo-icon">⚡</span>
+          <span>ChatWave</span>
+        </div>
+
+        <div class="room-info">
+          <p class="label">ROOM</p>
+          <p id="room-name-display" class="room-name">#general</p>
+        </div>
+
+        <div class="users-section">
+          <p class="label">ONLINE — <span id="user-count">0</span></p>
+          <ul id="users-list"></ul>
+        </div>
+
+        <div class="sidebar-footer">
+          <span id="current-user-display">You</span>
+          <button id="leave-btn" class="btn-leave" title="Leave room">✕</button>
+        </div>
+      </aside>
+
+      <!-- Main chat area -->
+      <main class="chat-main">
+        <header class="chat-header">
+          <div>
+            <h2 id="chat-room-title">#general</h2>
+            <span id="typing-display" class="typing-indicator"></span>
+          </div>
+          <div class="connection-status">
+            <span id="status-dot" class="dot connected"></span>
+            <span id="status-text">Connected</span>
+          </div>
+        </header>
+
+        <div id="messages-container" class="messages-container">
+          <div class="welcome-msg">
+            <p>👋 Welcome! Start chatting below.</p>
+          </div>
+        </div>
+
+        <footer class="chat-input-area">
+          <input
+            id="message-input"
+            type="text"
+            placeholder="Type a message..."
+            maxlength="500"
+            autocomplete="off"
+          />
+          <button id="send-btn" class="btn-send">Send</button>
+        </footer>
+      </main>
+    </div>
+
+    <!-- Load client-side socket logic -->
+    <script src="client.js"></script>
+  </body>
+</html>
